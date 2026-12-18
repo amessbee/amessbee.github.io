@@ -4,13 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title and page.title != 'Home' %}{{ page.title | escape }} | {% endif %}{{ site.data.main_info.name | escape }}</title>
-  <meta name="description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.data.main_info.name | escape }} — Computer Science, LUMS{% endif %}">
+  <meta name="description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.data.main_info.name | escape }} - Computer Science, LUMS{% endif %}">
   <meta name="author" content="{{ site.data.main_info.name }}">
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Icons -->
   <link rel="stylesheet" href="{{ '/libs/external/font-awesome-4.7.0/css/font-awesome.min.css' | prepend: site.baseurl }}">
@@ -30,12 +25,10 @@
   <!-- ── Sticky Navigation ──────────────────────────────────── -->
   <header class="site-header">
     <div class="container">
-      <a class="site-name" href="{{ site.baseurl }}/">Mudassir Shabbir</a>
+      <a class="site-name" href="{{ site.baseurl }}/">{{ site.data.main_info.name }}</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="{{ '/#about' | relative_url }}">About</a>
         <a href="{{ '/#research' | relative_url }}">Research</a>
-        <a href="{{ '/research-orientation/' | prepend: site.baseurl }}">Research intro</a>
-        <a href="{{ '/axiom-of-choice/' | prepend: site.baseurl }}">AC slides</a>
         <a href="{{ '/blogs/' | relative_url }}"{% if page.blog or page.title == 'Blogs' %} aria-current="{% if page.blog %}true{% else %}page{% endif %}"{% endif %}>Blogs</a>
         <a href="{{ '/#software' | relative_url }}">Software</a>
         <a href="{{ '/#teaching' | relative_url }}">Teaching</a>
@@ -59,24 +52,23 @@
       <div class="hero-text">
         <h1>{{ site.data.main_info.name }}</h1>
         <p class="hero-role">{{ site.data.main_info.title }}</p>
-        <p class="hero-tagline">Graph theory &middot; Discrete geometry &middot; Network science</p>
         <div class="hero-links">
           <a href="mailto:mudassir.shabbir@lums.edu.pk" title="Email">
-            <i class="fa fa-envelope" aria-hidden="true"></i>
+            mudassir.shabbir@lums.edu.pk
           </a>
           {% if site.data.main_info.linkedin %}
           <a href="{{ site.data.main_info.linkedin }}" target="_blank" rel="noopener" title="LinkedIn">
-            <i class="fa fa-linkedin" aria-hidden="true"></i>
+            LinkedIn
           </a>
           {% endif %}
           {% if site.data.main_info.github %}
           <a href="{{ site.data.main_info.github }}" target="_blank" rel="noopener" title="GitHub">
-            <i class="fa fa-github" aria-hidden="true"></i>
+            GitHub
           </a>
           {% endif %}
           {% if site.data.main_info.google_scholar %}
           <a href="{{ site.data.main_info.google_scholar }}" target="_blank" rel="noopener" title="Google Scholar">
-            <i class="ai ai-google-scholar" aria-hidden="true"></i>
+            Google Scholar
           </a>
           {% endif %}
         </div>
@@ -95,7 +87,7 @@
   <!-- ── Footer ────────────────────────────────────────────── -->
   <footer class="site-footer">
     <div class="container">
-      <span>{{ site.data.main_info.name }} &mdash; LUMS, Lahore</span>
+      <span>{{ site.data.main_info.name }} &middot; LUMS, Lahore</span>
       <div class="footer-links">
         <a href="mailto:mudassir.shabbir@lums.edu.pk" title="Email"><i class="fa fa-envelope"></i></a>
         {% if site.data.main_info.linkedin %}

@@ -7,17 +7,17 @@ title: Home
      ABOUT
 ══════════════════════════════════════════════════════════════ -->
 <section class="section" id="about">
-  <div class="section-eyebrow">About</div>
-  <h2 class="section-title">Bio</h2>
-
   <div class="about-grid">
-    {% include sections/bio.html %}
+    <div>
+      <h2 class="section-title">About me</h2>
+      {% include sections/bio.html %}
+    </div>
 
     <aside class="sidebar-block">
-      <div class="sidebar-heading">Recent</div>
+      <h2 class="sidebar-heading">Recent</h2>
       <ul class="news-list">
         {% for item in site.data.news %}
-        <li>{{ item.text }} <span class="news-year">{{ item.year }}</span></li>
+        <li>{{ item.text }}{% if item.year %} <span class="news-year">{{ item.year }}</span>{% endif %}</li>
         {% endfor %}
       </ul>
     </aside>
@@ -29,20 +29,18 @@ title: Home
      RESEARCH
 ══════════════════════════════════════════════════════════════ -->
 <section class="section" id="research">
-  <div class="section-eyebrow">Research</div>
   <h2 class="section-title">Research Areas</h2>
 
   <div class="research-grid">
     {% for area in site.data.research_areas %}
     <div class="research-card">
-      <div class="research-card-fig {{ area.fig_class }}">
+      <div class="research-card-fig">
         {% if area.id == 'gml'  %}{% include research/svg_gml.html  %}{% endif %}
         {% if area.id == 'mas'  %}{% include research/svg_mas.html  %}{% endif %}
         {% if area.id == 'ctrl' %}{% include research/svg_ctrl.html %}{% endif %}
         {% if area.id == 'geom' %}{% include research/svg_geom.html %}{% endif %}
       </div>
       <div class="research-card-body">
-        <div class="research-card-label">{{ area.label }}</div>
         <h3>{{ area.title }}</h3>
         <p>{{ area.desc }}</p>
         {% if area.links %}
@@ -57,8 +55,9 @@ title: Home
     {% endfor %}
   </div>
 
-  <!-- ── Working Papers ─────────────────────────────────────── -->
-  <div class="research-papers-head"><span>Working Papers</span></div>
+  <p class="research-intro-link"><a href="{{ '/research-orientation/' | relative_url }}">Research introduction for graduate students</a></p>
+
+  <h3 class="research-papers-head">Working papers</h3>
 
   <div class="paper-card-grid">
     {% for paper in site.data.working_papers %}
@@ -75,8 +74,7 @@ title: Home
         <div class="paper-card-authors">{{ paper.authors }}</div>
         <div class="paper-card-desc">{{ paper.desc }}</div>
         <div class="paper-card-footer">
-          <span class="paper-status {{ paper.status_class }}">{{ paper.status }}</span>
-          <span class="paper-card-arrow">Read more →</span>
+          <span class="paper-status">{{ paper.status }}</span>
         </div>
       </div>
     </a>
@@ -89,34 +87,24 @@ title: Home
      BLOGS
 ══════════════════════════════════════════════════════════════ -->
 <section class="section" id="blogs">
-  <div class="section-eyebrow">Notes &amp; questions</div>
   <h2 class="section-title">Blogs</h2>
-  <p class="section-intro">Explorations of graphs, computation, and the questions they lead to.</p>
   {% include blog-list.html %}
-  <p class="blog-index-link"><a href="{{ '/blogs/' | relative_url }}">All blog entries →</a></p>
+  <p class="blog-index-link"><a href="{{ '/blogs/' | relative_url }}">All blog entries</a></p>
 </section>
 
 <!-- Software -->
 <section class="section" id="software">
-  <div class="section-eyebrow">Open Source</div>
   <h2 class="section-title">Software Projects</h2>
 
-  <div class="card-grid">
+  <ul class="catalog-list">
     {% for project in site.data.software %}
-    <a class="card" href="{{ project.url }}" target="_blank" rel="noopener">
-      <div class="card-top">
-        <span class="card-name">{{ project.name }}</span>
-        <i class="fa fa-external-link card-ext" aria-hidden="true"></i>
-      </div>
-      <p class="card-desc">{{ project.desc }}</p>
-      <div class="tag-row">
-        {% for tag in project.tags %}
-        <span class="tag {{ tag.cls }}">{{ tag.text }}</span>
-        {% endfor %}
-      </div>
-    </a>
+    <li>
+      <h3><a href="{{ project.url }}" target="_blank" rel="noopener">{{ project.name }}</a></h3>
+      <p>{{ project.desc }}</p>
+      <p class="catalog-meta">{{ project.tags | map: 'text' | join: ' &middot; ' }}</p>
+    </li>
     {% endfor %}
-  </div>
+  </ul>
 </section>
 
 
@@ -124,27 +112,17 @@ title: Home
      TEACHING
 ══════════════════════════════════════════════════════════════ -->
 <section class="section" id="teaching">
-  <div class="section-eyebrow">Teaching</div>
   <h2 class="section-title">Courses</h2>
 
-  <div class="card-grid">
+  <ul class="catalog-list">
     {% for course in site.data.courses %}
-    <a class="card" href="{{ course.url }}" target="_blank" rel="noopener">
-      <span class="card-badge {{ course.badge_class }}">{{ course.badge }}</span>
-      <div class="card-top">
-        <span class="card-name">{{ course.name }}</span>
-        <i class="fa fa-external-link card-ext" aria-hidden="true"></i>
-      </div>
-      <div class="card-semester">{{ course.semester }}</div>
-      <p class="card-desc">{{ course.desc }}</p>
-      <div class="tag-row">
-        {% for tag in course.tags %}
-        <span class="tag {{ tag.cls }}">{{ tag.text }}</span>
-        {% endfor %}
-      </div>
-    </a>
+    <li>
+      <p class="catalog-meta">{{ course.semester }} &middot; {{ course.badge }}</p>
+      <h3><a href="{{ course.url }}" target="_blank" rel="noopener">{{ course.name }}</a></h3>
+      <p>{{ course.desc }}</p>
+    </li>
     {% endfor %}
-  </div>
+  </ul>
 </section>
 
 
@@ -152,14 +130,9 @@ title: Home
      VIDEOS
 ══════════════════════════════════════════════════════════════ -->
 <section class="section" id="videos">
-  <div class="section-eyebrow">Media</div>
   <h2 class="section-title">Video Lectures &amp; Animations</h2>
 
-  <p class="section-intro">
-    I produce animated explainers and lecture recordings on algorithms, discrete mathematics,
-    and theoretical computer science — aimed at undergraduates and anyone curious about
-    the ideas behind the math. Two channels, two flavours:
-  </p>
+  <p class="section-intro">I post short animations on Idea Behind and full lectures on Theory Group.</p>
 
   <div class="channel-grid">
     {% for channel in site.data.videos %}
@@ -182,7 +155,6 @@ title: Home
      PUBLICATIONS
 ══════════════════════════════════════════════════════════════ -->
 <section class="section" id="publications">
-  <div class="section-eyebrow">Research Output</div>
   <h2 class="section-title">Publications</h2>
 
   <ul class="pub-list">
@@ -223,7 +195,6 @@ title: Home
      CV
 ══════════════════════════════════════════════════════════════ -->
 <section class="section" id="cv">
-  <div class="section-eyebrow">Curriculum Vitae</div>
   <h2 class="section-title">Experience</h2>
 
   <div class="cv-top">

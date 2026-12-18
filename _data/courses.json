@@ -5,7 +5,7 @@
     "badge": "Algorithms",
     "badge_class": "badge-algo",
     "semester": "Spring 2026 · LUMS",
-    "desc": "Undergraduate and graduate algorithms: asymptotic analysis, divide-and-conquer, graph algorithms, dynamic programming, NP-completeness, and randomized algorithms. Course website with lecture notes, schedule, and announcements.",
+    "desc": "Lecture notes, schedule, and announcements for undergraduate and graduate algorithms. Topics include divide-and-conquer, dynamic programming, graph algorithms, NP-completeness, and randomized algorithms.",
     "tags": [{ "text": "Live Course Site", "cls": "tag-gray" }]
   },
   {
@@ -14,7 +14,7 @@
     "badge": "Algorithms",
     "badge_class": "badge-algo",
     "semester": "Spring 2025 · ITU",
-    "desc": "27 lectures of notes (LaTeX + compiled PDFs) covering MST, BFS/DFS, articulation points, network flow, dynamic programming, string matching, and more. Python implementations of Kruskal's, Prim's, and topological sort.",
+    "desc": "Notes for 27 lectures, with LaTeX sources and PDFs. The accompanying Python code includes Kruskal's and Prim's algorithms and topological sort.",
     "tags": [{ "text": "Lecture Notes + Code", "cls": "tag-gray" }]
   },
   {
@@ -23,7 +23,7 @@
     "badge": "Discrete Math",
     "badge_class": "badge-discrete",
     "semester": "Fall 2026 · LUMS",
-    "desc": "Course website for Discrete Structures with syllabus, weekly schedule, lecture notes, worksheets, and homework. Data-driven single-page site that updates automatically when JSON files are edited.",
+    "desc": "Syllabus, weekly schedule, lecture notes, worksheets, and homework for discrete structures.",
     "tags": [{ "text": "Live Course Site", "cls": "tag-gray" }]
   },
   {
@@ -32,7 +32,7 @@
     "badge": "Special Lecture",
     "badge_class": "badge-discrete",
     "semester": "Discrete Mathematics · Visual Lecture",
-    "desc": "A standalone 29-slide visual lecture on ZF, choice functions, independence, well-ordering, Banach–Tarski, non-measurable sets, and when selection rules can replace Choice.",
+    "desc": "Lecture slides on choice functions, well-ordering, independence, non-measurable sets, and the Banach-Tarski paradox.",
     "tags": [
       { "text": "Standalone HTML", "cls": "tag-gray" },
       { "text": "Visual Slides", "cls": "tag-gray" }
@@ -44,7 +44,7 @@
     "badge": "Math Circle",
     "badge_class": "badge-discrete",
     "semester": "Error-Correcting Codes · Interactive Workshop",
-    "desc": "A puzzle-led mathematics circle on parity, Hamming distance, Hamming(7,4), Golay, and Reed–Solomon codes, with an interactive slide deck and four printable worksheets.",
+    "desc": "A math circle on error-correcting codes, from parity checks and Hamming distance to Golay and Reed-Solomon codes. Includes slides and four printable worksheets.",
     "tags": [
       { "text": "Interactive Slides", "cls": "tag-gray" },
       { "text": "Worksheets", "cls": "tag-gray" }
@@ -56,7 +56,7 @@
     "badge": "Research Internship",
     "badge_class": "badge-research",
     "semester": "Summer 2025 · LUMS",
-    "desc": "Four-week mathematics research program for A-level students (ages 16–18). Topics: graph theory, zero forcing and network controllability, Erdős–Szekeres, and the centerpoint theorem — active open problems, accessible with no university background.",
+    "desc": "A four-week research program for A-level students aged 16-18. The handouts and notebooks cover zero forcing, network controllability, the Erdős-Szekeres theorem, and centerpoints.",
     "tags": [
       { "text": "Interactive Demos",  "cls": "tag-gray" },
       { "text": "Colab Notebooks",    "cls": "tag-gray" },
