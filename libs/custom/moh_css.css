@@ -135,6 +135,7 @@ main { background: var(--surface); }
   border-bottom: 1px solid var(--border);
 }
 .section:last-child { border-bottom: none; }
+.all-entries { margin-top: 1.25rem; }
 
 .section-title {
   font: 400 clamp(1.65rem, 2.6vw, 2.35rem)/1.18 var(--font);
@@ -166,7 +167,7 @@ main { background: var(--surface); }
   margin-bottom: 0.5rem;
 }
 
-.news-list { list-style: none; max-height: 17rem; overflow-y: auto; scrollbar-color: #9bb4cf transparent; }
+.news-list { list-style: none; }
 .news-list li {
   font-size: 0.82rem;
   padding: 0.5rem 0;

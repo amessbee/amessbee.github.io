@@ -4,7 +4,10 @@
     "fig_class": "fig-gml",
     "label": "Machine Learning on Graphs",
     "title": "Graph Machine Learning",
-    "desc": "Graph neural networks for combinatorial optimization (minimum dominating set, minimum vertex cover), code vulnerability detection, and brain connectomics. The NeuroGraph benchmark provides 35 graph datasets spanning behavioral and cognitive traits for reproducible research in neuroimaging."
+    "desc": "Graph neural networks for combinatorial optimization (minimum dominating set, minimum vertex cover), code vulnerability detection, and brain connectomics. The NeuroGraph benchmark provides 35 graph datasets spanning behavioral and cognitive traits for reproducible research in neuroimaging.",
+    "links": [
+      { "text": "CS4308 course, Spring 2027", "url": "https://amessbee.github.io/s27/" }
+    ]
   },
   {
     "id": "mas",

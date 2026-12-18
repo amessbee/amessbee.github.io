@@ -1,0 +1,27 @@
+{% assign entry_limit = include.limit | default: site.data.publications.papers.size %}
+<ul class="pub-list">
+  {% for paper in site.data.publications.papers limit:entry_limit %}
+  <li class="pub-item">
+    <div class="pub-title">{{ paper.title }}</div>
+    <div class="pub-authors">{{ paper.authors }}</div>
+    <div class="pub-venue">{{ paper.venue }}</div>
+    {% if paper.abstract and paper.abstract != '' %}
+    <div class="pub-abstract">{{ paper.abstract }}</div>
+    {% endif %}
+    <div class="pub-links">
+      {% if paper.paper_url and paper.paper_url != '' %}
+      <a class="pub-link" href="{{ paper.paper_url }}" target="_blank" rel="noopener">Paper</a>
+      {% endif %}
+      {% if paper.paper_pdf %}
+      <a class="pub-link" href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank" rel="noopener">PDF</a>
+      {% endif %}
+      {% if paper.slides %}
+      <a class="pub-link" href="{{ paper.slides | prepend: site.baseurl }}" target="_blank" rel="noopener">Slides</a>
+      {% endif %}
+      {% if paper.code %}
+      <a class="pub-link" href="{{ paper.code }}" target="_blank" rel="noopener">Code</a>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>

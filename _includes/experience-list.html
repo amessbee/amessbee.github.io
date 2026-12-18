@@ -1,0 +1,13 @@
+{% assign entry_limit = include.limit | default: site.data.experience.experiences.size %}
+<ul class="cv-timeline">
+  {% for exp in site.data.experience.experiences limit:entry_limit %}
+  <li class="cv-item {% if exp.category == 'work' %}work{% endif %}">
+    <div class="cv-period">{{ exp.time }}</div>
+    <div class="cv-place">{{ exp.place }}</div>
+    <div class="cv-role">{{ exp.title }}</div>
+    {% if exp.subtitle and exp.subtitle != ' ' %}
+    <div class="cv-sub">{{ exp.subtitle }}</div>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>

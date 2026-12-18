@@ -1,0 +1,6 @@
+{% assign entry_limit = include.limit | default: site.data.news.size %}
+<ul class="news-list">
+  {% for item in site.data.news limit:entry_limit %}
+  <li>{{ item.text }}{% if item.year %} <span class="news-year">{{ item.year }}</span>{% endif %}</li>
+  {% endfor %}
+</ul>

@@ -15,11 +15,10 @@ title: Home
 
     <aside class="sidebar-block">
       <h2 class="sidebar-heading">Recent</h2>
-      <ul class="news-list">
-        {% for item in site.data.news %}
-        <li>{{ item.text }}{% if item.year %} <span class="news-year">{{ item.year }}</span>{% endif %}</li>
-        {% endfor %}
-      </ul>
+      {% include news-list.html limit=3 %}
+      {% if site.data.news.size > 3 %}
+      <p class="all-entries"><a href="{{ '/news/' | relative_url }}">All news</a></p>
+      {% endif %}
     </aside>
   </div>
 </section>
@@ -59,27 +58,10 @@ title: Home
 
   <h3 class="research-papers-head">Working papers</h3>
 
-  <div class="paper-card-grid">
-    {% for paper in site.data.working_papers %}
-    <a class="paper-card" href="{{ paper.url }}" target="_blank" rel="noopener">
-      <div class="paper-card-fig">
-        {% if paper.id == 'cospectral'  %}{% include paper/svg_cospectral.html  %}{% endif %}
-        {% if paper.id == 'pmi'         %}{% include paper/svg_pmi.html         %}{% endif %}
-        {% if paper.id == 'rings'       %}{% include paper/svg_rings.html       %}{% endif %}
-        {% if paper.id == 'reconstruct' %}{% include paper/svg_reconstruct.html %}{% endif %}
-      </div>
-      <div class="paper-card-body">
-        <div class="paper-card-topic">{{ paper.topic }}</div>
-        <div class="paper-card-title">{{ paper.title }}</div>
-        <div class="paper-card-authors">{{ paper.authors }}</div>
-        <div class="paper-card-desc">{{ paper.desc }}</div>
-        <div class="paper-card-footer">
-          <span class="paper-status">{{ paper.status }}</span>
-        </div>
-      </div>
-    </a>
-    {% endfor %}
-  </div>
+  {% include working-papers-list.html limit=2 %}
+  {% if site.data.working_papers.size > 2 %}
+  <p class="all-entries"><a href="{{ '/working-papers/' | relative_url }}">All working papers</a></p>
+  {% endif %}
 </section>
 
 
@@ -88,23 +70,18 @@ title: Home
 ══════════════════════════════════════════════════════════════ -->
 <section class="section" id="blogs">
   <h2 class="section-title">Blogs</h2>
-  {% include blog-list.html %}
-  <p class="blog-index-link"><a href="{{ '/blogs/' | relative_url }}">All blog entries</a></p>
+  {% include blog-list.html limit=3 %}
+  <p class="all-entries"><a href="{{ '/blogs/' | relative_url }}">All blog entries</a></p>
 </section>
 
 <!-- Software -->
 <section class="section" id="software">
   <h2 class="section-title">Software Projects</h2>
 
-  <ul class="catalog-list">
-    {% for project in site.data.software %}
-    <li>
-      <h3><a href="{{ project.url }}" target="_blank" rel="noopener">{{ project.name }}</a></h3>
-      <p>{{ project.desc }}</p>
-      <p class="catalog-meta">{{ project.tags | map: 'text' | join: ' &middot; ' }}</p>
-    </li>
-    {% endfor %}
-  </ul>
+  {% include software-list.html limit=3 %}
+  {% if site.data.software.size > 3 %}
+  <p class="all-entries"><a href="{{ '/software/' | relative_url }}">All software projects</a></p>
+  {% endif %}
 </section>
 
 
@@ -114,15 +91,10 @@ title: Home
 <section class="section" id="teaching">
   <h2 class="section-title">Courses</h2>
 
-  <ul class="catalog-list">
-    {% for course in site.data.courses %}
-    <li>
-      <p class="catalog-meta">{{ course.semester }} &middot; {{ course.badge }}</p>
-      <h3><a href="{{ course.url }}" target="_blank" rel="noopener">{{ course.name }}</a></h3>
-      <p>{{ course.desc }}</p>
-    </li>
-    {% endfor %}
-  </ul>
+  {% include teaching-list.html limit=3 %}
+  {% if site.data.courses.size > 3 %}
+  <p class="all-entries"><a href="{{ '/teaching/' | relative_url }}">All courses</a></p>
+  {% endif %}
 </section>
 
 
@@ -157,32 +129,10 @@ title: Home
 <section class="section" id="publications">
   <h2 class="section-title">Publications</h2>
 
-  <ul class="pub-list">
-    {% for paper in site.data.publications.papers %}
-    <li class="pub-item">
-      <div class="pub-title">{{ paper.title }}</div>
-      <div class="pub-authors">{{ paper.authors }}</div>
-      <div class="pub-venue">{{ paper.venue }}</div>
-      {% if paper.abstract and paper.abstract != '' %}
-      <div class="pub-abstract">{{ paper.abstract }}</div>
-      {% endif %}
-      <div class="pub-links">
-        {% if paper.paper_url and paper.paper_url != '' %}
-        <a class="pub-link" href="{{ paper.paper_url }}" target="_blank" rel="noopener">Paper</a>
-        {% endif %}
-        {% if paper.paper_pdf %}
-        <a class="pub-link" href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank" rel="noopener">PDF</a>
-        {% endif %}
-        {% if paper.slides %}
-        <a class="pub-link" href="{{ paper.slides | prepend: site.baseurl }}" target="_blank" rel="noopener">Slides</a>
-        {% endif %}
-        {% if paper.code %}
-        <a class="pub-link" href="{{ paper.code }}" target="_blank" rel="noopener">Code</a>
-        {% endif %}
-      </div>
-    </li>
-    {% endfor %}
-  </ul>
+  {% include publications-list.html limit=3 %}
+  {% if site.data.publications.papers.size > 3 %}
+  <p class="all-entries"><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
+  {% endif %}
 
   <p class="scholar-note" style="margin-top:1.5rem;">
     Full list on
@@ -203,16 +153,8 @@ title: Home
     </a>
   </div>
 
-  <ul class="cv-timeline">
-    {% for exp in site.data.experience.experiences %}
-    <li class="cv-item {% if exp.category == 'work' %}work{% endif %}">
-      <div class="cv-period">{{ exp.time }}</div>
-      <div class="cv-place">{{ exp.place }}</div>
-      <div class="cv-role">{{ exp.title }}</div>
-      {% if exp.subtitle and exp.subtitle != ' ' %}
-      <div class="cv-sub">{{ exp.subtitle }}</div>
-      {% endif %}
-    </li>
-    {% endfor %}
-  </ul>
+  {% include experience-list.html limit=3 %}
+  {% if site.data.experience.experiences.size > 3 %}
+  <p class="all-entries"><a href="{{ '/experience/' | relative_url }}">Full experience timeline</a></p>
+  {% endif %}
 </section>

@@ -1,5 +1,21 @@
 [
   {
+    "name": "Graph Machine Learning",
+    "url": "https://amessbee.github.io/s27/",
+    "badge": "CS4308",
+    "semester": "Spring 2027 · LUMS",
+    "desc": "Students read graph learning papers, reproduce published results, and develop a semester research project. The course site has the schedule, readings, and project guidelines."
+  },
+  {
+    "name": "Discrete Structures",
+    "url": "https://amessbee.github.io/if26/",
+    "badge": "Discrete Math",
+    "badge_class": "badge-discrete",
+    "semester": "Fall 2026 · LUMS",
+    "desc": "Syllabus, weekly schedule, lecture notes, worksheets, and homework for discrete structures.",
+    "tags": [{ "text": "Live Course Site", "cls": "tag-gray" }]
+  },
+  {
     "name": "CS310 / CS5102",
     "url": "https://amessbee.github.io/310S26/",
     "badge": "Algorithms",
@@ -16,15 +32,6 @@
     "semester": "Spring 2025 · ITU",
     "desc": "Notes for 27 lectures, with LaTeX sources and PDFs. The accompanying Python code includes Kruskal's and Prim's algorithms and topological sort.",
     "tags": [{ "text": "Lecture Notes + Code", "cls": "tag-gray" }]
-  },
-  {
-    "name": "Discrete Structures",
-    "url": "https://amessbee.github.io/if26/",
-    "badge": "Discrete Math",
-    "badge_class": "badge-discrete",
-    "semester": "Fall 2026 · LUMS",
-    "desc": "Syllabus, weekly schedule, lecture notes, worksheets, and homework for discrete structures.",
-    "tags": [{ "text": "Live Course Site", "cls": "tag-gray" }]
   },
   {
     "name": "The Axiom of Choice",

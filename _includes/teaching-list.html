@@ -1,0 +1,10 @@
+{% assign entry_limit = include.limit | default: site.data.courses.size %}
+<ul class="catalog-list">
+  {% for course in site.data.courses limit:entry_limit %}
+  <li>
+    <p class="catalog-meta">{{ course.semester }} &middot; {{ course.badge }}</p>
+    <h3><a href="{{ course.url }}" target="_blank" rel="noopener">{{ course.name }}</a></h3>
+    <p>{{ course.desc }}</p>
+  </li>
+  {% endfor %}
+</ul>

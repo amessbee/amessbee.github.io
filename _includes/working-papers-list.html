@@ -1,0 +1,22 @@
+{% assign entry_limit = include.limit | default: site.data.working_papers.size %}
+<div class="paper-card-grid">
+  {% for paper in site.data.working_papers limit:entry_limit %}
+  <a class="paper-card" href="{{ paper.url }}" target="_blank" rel="noopener">
+    <div class="paper-card-fig">
+      {% if paper.id == 'cospectral'  %}{% include paper/svg_cospectral.html  %}{% endif %}
+      {% if paper.id == 'pmi'         %}{% include paper/svg_pmi.html         %}{% endif %}
+      {% if paper.id == 'rings'       %}{% include paper/svg_rings.html       %}{% endif %}
+      {% if paper.id == 'reconstruct' %}{% include paper/svg_reconstruct.html %}{% endif %}
+    </div>
+    <div class="paper-card-body">
+      <div class="paper-card-topic">{{ paper.topic }}</div>
+      <div class="paper-card-title">{{ paper.title }}</div>
+      <div class="paper-card-authors">{{ paper.authors }}</div>
+      <div class="paper-card-desc">{{ paper.desc }}</div>
+      <div class="paper-card-footer">
+        <span class="paper-status">{{ paper.status }}</span>
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
